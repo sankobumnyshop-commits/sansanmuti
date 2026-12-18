@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San-San GO — GO Barang China (Bunny Edition)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'san-bg': '#FFF8FA',
+                        'san-pink': '#F6C8D8',
+                        'san-pink-light': '#FADAE5',
+                        'san-card': '#FFFFFF',
+                        'san-dark': '#3A3D45'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Pastel bunny polka-dot background */
+        body {
+            background-color: #FFF8FA;
+            background-image:
+                radial-gradient(#F6C8D8 1.35px, transparent 1.35px),
+                radial-gradient(#FADAE5 1.1px, transparent 1.1px);
+            background-size: 22px 22px, 44px 44px;
+            background-position: 0 0, 11px 11px;
+            color: #3A3D45;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .san-card {
+            background-color: #FFFFFF;
+            border: 1.5px solid #F6C8D8;
+            box-shadow: 0 12px 28px -12px rgba(246, 200, 216, 0.85);
+        }
+
+        /* Bunny-ear indicator on active bottom nav tabs */
+        .nav-tab {
+            position: relative;
+        }
+        .nav-tab.is-active::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 10px;
+            background-color: #F6C8D8;
+            border: 1.5px solid #3A3D45;
+            border-bottom: none;
+            border-radius: 999px 999px 0 0;
+            box-shadow:
+                -7px 2px 0 -2px #FADAE5,
+                7px 2px 0 -2px #FADAE5;
+        }
+
+        /* Tab transitions */
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+            animation: tabFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes tabFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Soft bunny hop & ear wiggle animations */
+        @keyframes bunnyHop {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            45% { transform: translateY(-5px) rotate(-1.5deg); }
+            75% { transform: translateY(-2px) rotate(1.5deg); }
+        }
+        .animate-bunny-hop {
+            animation: bunnyHop 3.2s ease-in-out infinite;
+        }
+
+        @keyframes earWiggle {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            50% { transform: translateX(-50%) rotate(2.2deg); }
+        }
+        .animate-ear-wiggle {
+            transform-origin: 50% 100%;
+            animation: earWiggle 3.8s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.92) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.15) rotate(8deg); }
+        }
+        .animate-twinkle {
+            animation: twinkle 2.8s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes toastSlide {
+            0% { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        .animate-toast {
+            animation: toastSlide 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-bounce {
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-bounce:active {
+            transform: scale(0.94);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28">
+
+    <!-- Sticky Non-Truncating Mobile Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-san-pink shadow-[0_4px_18px_-8px_rgba(246,200,216,0.85)]">
+        <div class="relative max-w-md mx-auto px-3.5 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="window.handleLogoUpload(event)">
+                <div class="relative flex-shrink-0 pt-2.5">
+                    <!-- Centered, symmetrical kawaii/viar SVG bunny ears -->
+                    <svg class="animate-ear-wiggle pointer-events-none absolute -top-2.5 left-1/2 w-11 h-6 overflow-visible" viewBox="0 0 100 54" fill="none" aria-hidden="true">
+                        <!-- Left chubby ear -->
+                        <g transform="rotate(-10 31 36)">
+                            <rect x="21" y="6" width="20" height="36" rx="10" fill="#FADAE5" stroke="#3A3D45" stroke-width="3"/>
+                            <rect x="26.5" y="13" width="9" height="22" rx="4.5" fill="#F6C8D8"/>
+                        </g>
+                        <!-- Right chubby ear -->
+                        <g transform="rotate(10 69 36)">
+                            <rect x="59" y="6" width="20" height="36" rx="10" fill="#FADAE5" stroke="#3A3D45" stroke-width="3"/>
+                            <rect x="64.5" y="13" width="9" height="22" rx="4.5" fill="#F6C8D8"/>
+                        </g>
+                    </svg>
+                    <button
+                        type="button"
+                        onclick="document.getElementById('logo-file-input').click()"
+                        title="Klik untuk upload logo San-San GO"
+                        class="animate-bunny-hop btn-bounce relative w-10 h-10 rounded-full bg-san-pink-light border-2 border-san-pink overflow-hidden flex items-center justify-center shadow-sm focus:outline-none focus:ring-2 focus:ring-san-pink"
+                    >
+                        <img id="brand-logo-img" src="" alt="Logo San-San GO" class="hidden w-full h-full object-cover">
+                        <svg id="brand-logo-fallback" class="w-6 h-6 text-san-dark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M32 42 C26 12, 43 8, 46 36" fill="#FFFFFF"/>
+                            <path d="M68 42 C74 12, 57 8, 54 36" fill="#FFFFFF"/>
+                            <circle cx="50" cy="60" r="25" fill="#FFFFFF"/>
+                            <circle cx="40" cy="56" r="3.5" fill="#3A3D45"/>
+                            <circle cx="60" cy="56" r="3.5" fill="#3A3D45"/>
+                            <path d="M44 67 Q50 72 56 67"/>
+                            <circle cx="33" cy="63" r="3.5" fill="#F6C8D8" stroke="none"/>
+                            <circle cx="67" cy="63" r="3.5" fill="#F6C8D8" stroke="none"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <h1 class="font-extrabold text-[15px] leading-tight text-san-dark whitespace-nowrap">San-San GO</h1>
+                        <span class="inline-flex items-center gap-1 bg-san-bg border border-san-pink rounded-full px-1.5 py-0.5 text-[9px] font-bold text-san-dark whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span> Open PO
+                        </span>
+                    </div>
+                    <p class="text-[11px] font-medium text-san-dark/70 leading-tight whitespace-nowrap">GO Barang China • Bunny PO</p>
+                </div>
+            </div>
+
+            <!-- Admin Mode Toggle -->
+            <button
+                type="button"
+                id="admin-toggle-btn"
+                onclick="window.openAdminModal()"
+                class="btn-bounce flex items-center gap-1 bg-white hover:bg-san-pink-light border border-san-pink rounded-full px-2.5 py-1.5 text-[11px] font-bold text-san-dark whitespace-nowrap flex-shrink-0 shadow-sm"
+            >
+                <svg id="admin-lock-icon" class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span id="admin-toggle-label">Admin</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-md mx-auto px-4 pt-5 space-y-4">
+
+        <!-- ==================== TAB 1: ORDER ==================== -->
+        <section id="tab-order" class="tab-panel active space-y-4">
+            <div class="relative pt-4">
+                <svg class="animate-ear-wiggle pointer-events-none absolute top-0 left-6 w-16 h-7 text-san-dark" viewBox="0 0 120 50" fill="none">
+                    <ellipse cx="36" cy="24" rx="10" ry="22" transform="rotate(-14 36 24)" fill="#FADAE5" stroke="#F6C8D8" stroke-width="2"/>
+                    <ellipse cx="84" cy="24" rx="10" ry="22" transform="rotate(14 84 24)" fill="#FADAE5" stroke="#F6C8D8" stroke-width="2"/>
+                </svg>
+                <div class="relative bg-san-pink-light/90 border border-san-pink rounded-3xl p-4 overflow-hidden shadow-sm">
+                    <span class="pointer-events-none select-none absolute top-2.5 right-3.5 text-base animate-twinkle">🥕</span>
+                    <div class="inline-flex items-center gap-1.5 bg-white border border-san-pink rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-san-dark mb-1.5 shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+                        <span>Batch Aktif: <span id="active-batch-name-badge">Batch 1 - Des 2026</span></span>
+                    </div>
+                    <h2 class="font-extrabold text-base text-san-dark">Form Order Katalog Kelinci</h2>
+                    <p class="text-xs text-san-dark/75 mt-0.5 pr-6">Isi detail pesananmu. Kalkulator total &amp; DP 50% otomatis jalan.</p>
+                </div>
+            </div>
+
+            <form id="order-form" onsubmit="window.submitOrder(event)" class="san-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+                <div>
+                    <label for="order-name" class="block text-xs font-bold text-san-dark mb-1">Nama Pemesan <span class="text-rose-500">*</span></label>
+                    <input type="text" id="order-name" required placeholder="Contoh: Nadia Putri" class="w-full bg-san-bg border border-san-pink rounded-2xl px-3.5 py-2.5 text-sm font-medium text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink">
+                </div>
+
+                <div>
+                    <label for="order-wa" class="block text-xs font-bold text-san-dark mb-1">No. WhatsApp <span class="text-rose-500">*</span></label>
+                    <input type="tel" id="order-wa" required placeholder="Contoh: 081234567890" class="w-full bg-san-bg border border-san-pink rounded-2xl px-3.5 py-2.5 text-sm font-medium text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink">
+                </div>
+
+                <div>
+                    <label for="order-item" class="block text-xs font-bold text-san-dark mb-1">Nama Barang <span class="text-rose-500">*</span></label>
+                    <input type="text" id="order-item" required placeholder="Contoh: Tas Selempang Mini Ribbon" class="w-full bg-san-bg border border-san-pink rounded-2xl px-3.5 py-2.5 text-sm font-medium text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink">
+                </div>
+
+                <div>
+                    <label for="order-note" class="block text-xs font-bold text-san-dark mb-1">Varian / Catatan</label>
+                    <input type="text" id="order-note" placeholder="Contoh: Warna pink pastel, size M" class="w-full bg-san-bg border border-san-pink rounded-2xl px-3.5 py-2.5 text-sm font-medium text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink">
+                </div>
+
+                <!-- Real-Time Calculator -->
+                <div class="bg-san-bg border border-san-pink rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-san-dark">Kalkulator Harga (Rupiah)</span>
+                        <span class="text-[10px] font-semibold text-san-dark/60">Otomatis real-time</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="col-span-1">
+                            <label for="order-qty" class="block text-[11px] font-bold text-san-dark/75 mb-1">Qty <span class="text-rose-500">*</span></label>
+                            <input
+                                type="number"
+                                id="order-qty"
+                                value="1"
+                                min="1"
+                                inputmode="numeric"
+                                oninput="window.updateOrderEstimate()"
+                                onchange="window.updateOrderEstimate()"
+                                onkeyup="window.updateOrderEstimate()"
+                                class="w-full bg-white border border-san-pink rounded-xl px-3 py-2.5 text-sm font-bold text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink"
+                            >
+                        </div>
+                        <div class="col-span-2">
+                            <label for="order-price" class="block text-[11px] font-bold text-san-dark/75 mb-1">Harga Barang (Rp) <span class="text-rose-500">*</span></label>
+                            <input
+                                type="text"
+                                id="order-price"
+                                placeholder="150000 / 150.000 / Rp 150.000"
+                                inputmode="numeric"
+                                oninput="window.updateOrderEstimate()"
+                                onchange="window.updateOrderEstimate()"
+                                onkeyup="window.updateOrderEstimate()"
+                                class="w-full bg-white border border-san-pink rounded-xl px-3 py-2.5 text-sm font-bold text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-san-pink rounded-2xl px-3.5 py-3">
+                        <span class="block text-[10px] font-bold text-san-dark/60 uppercase tracking-wider">TOTAL HARGA</span>
+                        <div id="order-total-display" class="font-extrabold text-xl text-san-dark mt-0.5">Rp 0</div>
+                        <div id="order-breakdown-display" class="text-[11px] font-semibold text-san-dark/70 mt-0.5">1 × Rp 0 = Rp 0</div>
+                    </div>
+
+                    <div>
+                        <span class="block text-[11px] font-bold text-san-dark/75 mb-1.5">Pilihan Pembayaran</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button
+                                type="button"
+                                id="pay-choice-dp"
+                                onclick="window.setPaymentChoice('DP 50%')"
+                                class="btn-bounce rounded-2xl p-2.5 border-2 border-san-dark bg-san-pink-light/85 text-center"
+                            >
+                                <div class="text-xs font-extrabold text-san-dark">DP 50%</div>
+                                <div id="order-dp-display" class="text-[11px] font-bold text-san-dark/80 mt-0.5">Rp 0</div>
+                            </button>
+                            <button
+                                type="button"
+                                id="pay-choice-full"
+                                onclick="window.setPaymentChoice('Full Payment')"
+                                class="btn-bounce rounded-2xl p-2.5 border-2 border-san-pink bg-white text-center"
+                            >
+                                <div class="text-xs font-extrabold text-san-dark">Full Payment</div>
+                                <div id="order-full-display" class="text-[11px] font-bold text-san-dark/70 mt-0.5">Rp 0</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 pt-1">
+                    <button type="submit" class="btn-bounce w-full bg-san-dark hover:bg-[#4b4f59] text-white font-bold text-sm py-3 px-4 rounded-2xl shadow-sm">
+                        Buat Order &amp; Simpan ke Rekapan
+                    </button>
+                    <button type="button" onclick="window.sendOrderToWA()" class="btn-bounce w-full bg-san-pink hover:bg-san-pink-light text-san-dark font-bold text-sm py-3 px-4 rounded-2xl border border-san-pink shadow-sm">
+                        Kirim Form ke WA
+                    </button>
+                </div>
+
+                <p class="text-[11px] font-semibold text-san-dark/75 text-center bg-san-pink-light/55 border border-dashed border-san-pink rounded-2xl px-3 py-2">
+                    Setelah simpan order, wajib klik <strong>Kirim Form ke WA</strong> &amp; lampirkan bukti transfer DANA/GoPay agar pesanan diproses.
+                </p>
+            </form>
+        </section>
+
+        <!-- ==================== TAB 2: TRACKING ==================== -->
+        <section id="tab-tracking" class="tab-panel space-y-4">
+            <!-- Admin-only Kelola Batch Card -->
+            <div id="admin-batch-panel" class="hidden"></div>
+
+            <!-- Batch Filter Pills -->
+            <div class="san-card rounded-3xl p-4 space-y-2.5">
+                <div>
+                    <h2 class="font-extrabold text-base text-san-dark">Tracking per Batch</h2>
+                    <p class="text-xs text-san-dark/70">Progres pengiriman 6 tahap barang China per batch PO.</p>
+                </div>
+                <div id="tracking-batch-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+
+            <!-- Batch Cards -->
+            <div id="batch-cards-list" class="space-y-3.5"></div>
+
+            <!-- Order Search -->
+            <div class="san-card rounded-3xl p-4 space-y-3">
+                <div>
+                    <h3 class="font-extrabold text-sm text-san-dark">Cari Order Satuan</h3>
+                    <p class="text-[11px] text-san-dark/70">Cek pesanan pakai Order ID (contoh: <strong>SS-001</strong>) atau Nama Pemesan.</p>
+                </div>
+                <form onsubmit="window.handleTrackSearch(event)" class="flex gap-2">
+                    <input type="text" id="track-search-input" oninput="window.renderTrackingOrders()" placeholder="Order ID atau Nama..." class="flex-1 min-w-0 bg-san-bg border border-san-pink rounded-2xl px-3.5 py-2 text-sm font-semibold text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink">
+                    <button type="submit" class="btn-bounce bg-san-dark hover:bg-[#4b4f59] text-white font-bold text-xs px-4 py-2 rounded-2xl flex-shrink-0">Cari</button>
+                </form>
+            </div>
+
+            <div id="tracking-orders-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ==================== TAB 3: BAYAR ==================== -->
+        <section id="tab-pembayaran" class="tab-panel space-y-4">
+            <!-- DANA & GoPay Cards ONLY (No WhatsApp confirmation card) -->
+            <div class="san-card rounded-3xl p-4 space-y-3">
+                <div>
+                    <h2 class="font-extrabold text-base text-san-dark">Rekening Pembayaran Resmi</h2>
+                    <p class="text-xs text-san-dark/70">Salin nomor e-wallet di bawah untuk transfer DP 50% atau pelunasan.</p>
+                </div>
+                <div class="space-y-2.5">
+                    <div class="bg-san-bg border border-san-pink rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-[11px] font-bold text-san-dark/65">DANA • a.n. Ike Ichwna</div>
+                            <div class="font-extrabold text-sm text-san-dark tracking-wide">0895391125142</div>
+                        </div>
+                        <button type="button" onclick="window.copyText('0895391125142', 'Nomor DANA disalin!')" class="btn-bounce bg-white hover:bg-san-pink-light border border-san-pink text-san-dark text-xs font-bold px-3.5 py-1.5 rounded-xl shadow-sm">Salin</button>
+                    </div>
+                    <div class="bg-san-bg border border-san-pink rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-[11px] font-bold text-san-dark/65">GoPay • a.n. Ike Ichwna</div>
+                            <div class="font-extrabold text-sm text-san-dark tracking-wide">0895391125142</div>
+                        </div>
+                        <button type="button" onclick="window.copyText('0895391125142', 'Nomor GoPay disalin!')" class="btn-bounce bg-white hover:bg-san-pink-light border border-san-pink text-san-dark text-xs font-bold px-3.5 py-1.5 rounded-xl shadow-sm">Salin</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Item Quick Calculator -->
+            <div class="san-card rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-extrabold text-sm text-san-dark">Kalkulator Cepat Multi-Item</h3>
+                        <p class="text-[11px] text-san-dark/70">Hitung beberapa barang sekaligus tanpa membuat order.</p>
+                    </div>
+                    <button type="button" onclick="window.addCalcRow()" class="btn-bounce bg-san-pink-light hover:bg-san-pink text-san-dark text-xs font-bold px-3 py-1.5 rounded-xl border border-san-pink">+ Baris</button>
+                </div>
+                <div id="calc-rows-container" class="space-y-2"></div>
+                <div class="bg-san-bg border border-san-pink rounded-2xl p-3 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-san-dark/70">Grand Total</span>
+                        <span id="calc-grand-total" class="font-extrabold text-base text-san-dark">Rp 0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-san-dark/70">
+                        <span>Saran DP 50%</span>
+                        <span id="calc-grand-dp" class="font-bold text-san-dark">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Per-Order Payment Status -->
+            <div class="san-card rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-extrabold text-sm text-san-dark">Status Pembayaran Order</h3>
+                    <span id="payment-role-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-san-bg border border-san-pink text-san-dark/70">Read-Only</span>
+                </div>
+                <div id="payment-orders-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: REKAPAN ==================== -->
+        <section id="tab-rekapan" class="tab-panel space-y-4">
+            <div class="san-card rounded-3xl p-3.5 space-y-1.5">
+                <label for="rekapan-batch-select" class="block text-[11px] font-bold text-san-dark/70">Filter Rekapan per Batch</label>
+                <select
+                    id="rekapan-batch-select"
+                    onchange="window.setRekapanBatchFilter(this.value)"
+                    class="w-full bg-san-bg border border-san-pink rounded-2xl px-3 py-2 text-xs font-bold text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink"
+                ></select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="san-card rounded-3xl p-3.5">
+                    <div class="text-[10px] font-bold text-san-dark/60 uppercase">Total Order</div>
+                    <div id="stat-total-orders" class="font-extrabold text-2xl text-san-dark mt-0.5">0</div>
+                </div>
+                <div class="san-card rounded-3xl p-3.5">
+                    <div class="text-[10px] font-bold text-san-dark/60 uppercase">Omzet</div>
+                    <div id="stat-total-omzet" class="font-extrabold text-lg text-san-dark mt-1">Rp 0</div>
+                </div>
+                <div class="san-card rounded-3xl p-3.5">
+                    <div class="text-[10px] font-bold text-san-dark/60 uppercase">Lunas</div>
+                    <div id="stat-total-lunas" class="font-extrabold text-2xl text-emerald-600 mt-0.5">0</div>
+                </div>
+                <div class="san-card rounded-3xl p-3.5">
+                    <div class="text-[10px] font-bold text-san-dark/60 uppercase">DP / Belum Bayar</div>
+                    <div id="stat-total-pending" class="font-extrabold text-2xl text-rose-500 mt-0.5">0</div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="font-extrabold text-base text-san-dark">Daftar Semua Order</h2>
+                <!-- Admin-only Salin Rekapan & Salin Sheet buttons container -->
+                <div id="rekapan-admin-actions" class="flex items-center gap-1.5"></div>
+            </div>
+
+            <div id="rekapan-list" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40">
+        <div class="max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-x border-san-pink rounded-t-3xl shadow-[0_-6px_24px_rgba(246,200,216,0.65)] grid grid-cols-4 gap-1 px-2 py-2">
+            <button type="button" onclick="window.switchTab('order')" data-tab="order" class="nav-tab is-active btn-bounce flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-bold bg-san-pink-light text-san-dark">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+                <span>Order</span>
+            </button>
+            <button type="button" onclick="window.switchTab('tracking')" data-tab="tracking" class="nav-tab btn-bounce flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-bold text-san-dark/60">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"/>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+                <span>Tracking</span>
+            </button>
+            <button type="button" onclick="window.switchTab('pembayaran')" data-tab="pembayaran" class="nav-tab btn-bounce flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-bold text-san-dark/60">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+                <span>Bayar</span>
+            </button>
+            <button type="button" onclick="window.switchTab('rekapan')" data-tab="rekapan" class="nav-tab btn-bounce flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-bold text-san-dark/60">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                    <rect x="9" y="3" width="6" height="4" rx="1"/>
+                    <line x1="9" y1="12" x2="15" y2="12"/>
+                    <line x1="9" y1="16" x2="13" y2="16"/>
+                </svg>
+                <span>Rekapan</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="animate-toast fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-san-dark text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-lg whitespace-nowrap">
+        <span id="toast-text">Berhasil!</span>
+    </div>
+
+    <!-- Admin PIN Modal -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden bg-san-dark/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="animate-pop-in san-card rounded-3xl w-full max-w-xs p-5 space-y-4 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-san-pink-light border border-san-pink flex items-center justify-center text-san-dark font-extrabold">
+                PIN
+            </div>
+            <div>
+                <h3 class="font-extrabold text-base text-san-dark">Masuk Mode Admin</h3>
+                <p class="text-xs text-san-dark/70 mt-0.5">Masukkan PIN admin untuk mengelola Batch PO, tracking, pembayaran, rekapan, dan hapus order.</p>
+            </div>
+            <form onsubmit="window.submitAdminPin(event)" class="space-y-3">
+                <input
+                    type="password"
+                    id="admin-pin-input"
+                    inputmode="numeric"
+                    maxlength="8"
+                    placeholder="PIN Admin"
+                    class="w-full text-center tracking-widest bg-san-bg border border-san-pink rounded-2xl px-4 py-2.5 text-base font-extrabold text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink"
+                >
+                <p id="admin-pin-error" class="hidden text-[11px] font-bold text-rose-500">PIN salah! Coba lagi.</p>
+                <div class="flex gap-2">
+                    <button type="button" onclick="window.closeAdminModal()" class="btn-bounce flex-1 bg-san-bg border border-san-pink text-san-dark/70 font-bold text-xs py-2.5 rounded-2xl">Batal</button>
+                    <button type="submit" class="btn-bounce flex-1 bg-san-dark text-white font-bold text-xs py-2.5 rounded-2xl">Buka Kunci</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 z-50 hidden bg-san-dark/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="animate-pop-in san-card rounded-3xl w-full max-w-xs p-5 space-y-4 text-center">
+            <h3 class="font-extrabold text-base text-san-dark">Hapus Order?</h3>
+            <p class="text-xs text-san-dark/75">Yakin ingin menghapus order <strong id="delete-order-id-label"></strong> dari rekapan?</p>
+            <div class="flex gap-2">
+                <button type="button" onclick="window.closeDeleteModal()" class="btn-bounce flex-1 bg-san-bg border border-san-pink text-san-dark font-bold text-xs py-2.5 rounded-2xl">Batal</button>
+                <button type="button" onclick="window.confirmDeleteOrder()" class="btn-bounce flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs py-2.5 rounded-2xl">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Module Script (Firestore Real-Time Sync + localStorage Fallback) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const ADMIN_PIN = '1327';
+        const WA_NUMBER = '62895391125142';
+        const PAY_NUMBER = '0895391125142';
+        const PAY_NAME = 'Ike Ichwna';
+        const LOGO_KEY = 'sansan_brand_logo';
+        const BATCHES_KEY = 'sansan_go_batches_final';
+        const ORDERS_KEY = 'sansan_go_orders_final';
+
+        const TRACK_STEPS = [
+            'Order Diterima',
+            'Order ke Seller China',
+            'Tiba di Gudang China',
+            'Otw Indonesia',
+            'Proses Bea Cukai',
+            'Tiba di Cirebon / Siap Kirim'
+        ];
+
+        const DEFAULT_BATCHES = [
+            { id: 'batch-1', name: 'Batch 1 - Des 2026', step: 3, isActive: true, createdAt: '2026-12-15' }
+        ];
+
+        const SAMPLE_ORDERS = [
+            {
+                id: 'SS-001',
+                batchId: 'batch-1',
+                batchName: 'Batch 1 - Des 2026',
+                customerName: 'Nadia Putri',
+                whatsapp: '081234567891',
+                itemName: 'Tas Selempang Mini Ribbon',
+                variant: 'Warna ivory',
+                qty: 1,
+                unitPrice: 145000,
+                totalPrice: 145000,
+                paymentChoice: 'DP 50%',
+                paymentAmount: 72500,
+                paymentStatus: 'DP',
+                step: 3,
+                createdAt: '2026-12-16'
+            },
+            {
+                id: 'SS-002',
+                batchId: 'batch-1',
+                batchName: 'Batch 1 - Des 2026',
+                customerName: 'Raka Pratama',
+                whatsapp: '085678901234',
+                itemName: 'Blind Box Plushie Bunny',
+                variant: 'Request box aman',
+                qty: 2,
+                unitPrice: 150000,
+                totalPrice: 300000,
+                paymentChoice: 'Full Payment',
+                paymentAmount: 300000,
+                paymentStatus: 'Lunas',
+                step: 3,
+                createdAt: '2026-12-17'
+            }
+        ];
+
+        let batches = [];
+        let orders = [];
+        let isAdmin = false;
+        let selectedPaymentChoice = 'DP 50%';
+        let trackingBatchFilter = 'ALL';
+        let rekapanBatchFilter = 'ALL';
+        let lastSavedOrderId = '';
+        let pendingDeleteId = null;
+        let calcRows = [{ name: '', qty: 1, price: '' }];
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sansan-go-bunny';
+        let db = null;
+        let currentUser = null;
+        let firebaseReady = false;
+
+        function parseRupiahInput(val) {
+            return parseInt(String(val || '').replace(/[^0-9]/g, ''), 10) || 0;
+        }
+
+        function formatRp(num) {
+            return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        function stepName(stepNum) {
+            const idx = Math.max(1, Math.min(6, Number(stepNum) || 1)) - 1;
+            return TRACK_STEPS[idx];
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-text');
+            if (!toast || !text) return;
+            text.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function getActiveBatch() {
+            return batches.find(b => b.isActive) || batches[0] || DEFAULT_BATCHES[0];
+        }
+
+        function getBatchById(batchId) {
+            return batches.find(b => b.id === batchId) || getActiveBatch();
+        }
+
+        function generateBatchId() {
+            let max = 0;
+            batches.forEach(b => {
+                const m = String(b.id || '').match(/(\d+)$/);
+                if (m) max = Math.max(max, parseInt(m[1], 10));
+            });
+            return 'batch-' + (max + 1);
+        }
+
+        function generateOrderId() {
+            let max = 0;
+            orders.forEach(o => {
+                const m = String(o.id || '').match(/(\d+)$/);
+                if (m) max = Math.max(max, parseInt(m[1], 10));
+            });
+            return 'SS-' + String(max + 1).padStart(3, '0');
+        }
+
+        function statusBadgeClass(status) {
+            if (status === 'Lunas') return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+            if (status === 'DP') return 'bg-san-pink-light text-san-dark border-san-pink';
+            return 'bg-amber-50 text-amber-700 border-amber-200';
+        }
+
+        function loadStorage() {
+            try {
+                const rawB = localStorage.getItem(BATCHES_KEY);
+                batches = rawB ? JSON.parse(rawB) : DEFAULT_BATCHES.slice();
+                if (!Array.isArray(batches) || batches.length === 0) batches = DEFAULT_BATCHES.slice();
+            } catch (e) {
+                batches = DEFAULT_BATCHES.slice();
+            }
+
+            try {
+                const rawO = localStorage.getItem(ORDERS_KEY);
+                orders = rawO ? JSON.parse(rawO) : SAMPLE_ORDERS.slice();
+                if (!Array.isArray(orders) || orders.length === 0) orders = SAMPLE_ORDERS.slice();
+            } catch (e) {
+                orders = SAMPLE_ORDERS.slice();
+            }
+        }
+
+        function saveBatchesLocal() {
+            try { localStorage.setItem(BATCHES_KEY, JSON.stringify(batches)); } catch (e) {}
+        }
+
+        function saveOrdersLocal() {
+            try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
+        }
+
+        async function cloudSaveBatch(batch) {
+            if (!firebaseReady || !currentUser || !db) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'batches', batch.id), batch);
+            } catch (e) {}
+        }
+
+        async function cloudDeleteBatch(batchId) {
+            if (!firebaseReady || !currentUser || !db) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'batches', batchId));
+            } catch (e) {}
+        }
+
+        async function cloudSaveOrder(order) {
+            if (!firebaseReady || !currentUser || !db) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', order.id), order);
+            } catch (e) {}
+        }
+
+        async function cloudDeleteOrder(orderId) {
+            if (!firebaseReady || !currentUser || !db) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId));
+            } catch (e) {}
+        }
+
+        async function initFirebase() {
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+            try {
+                const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                const app = initializeApp(cfg);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                firebaseReady = true;
+
+                onSnapshot(
+                    collection(db, 'artifacts', appId, 'public', 'data', 'batches'),
+                    (snap) => {
+                        const list = [];
+                        snap.forEach(d => list.push({ ...d.data(), id: d.id }));
+                        if (list.length > 0) {
+                            list.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+                            batches = list;
+                            saveBatchesLocal();
+                            renderAllViews();
+                        }
+                    },
+                    () => {}
+                );
+
+                onSnapshot(
+                    collection(db, 'artifacts', appId, 'public', 'data', 'orders'),
+                    (snap) => {
+                        const list = [];
+                        snap.forEach(d => list.push({ ...d.data(), id: d.id }));
+                        if (list.length > 0) {
+                            list.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+                            orders = list;
+                            saveOrdersLocal();
+                            renderAllViews();
+                        }
+                    },
+                    () => {}
+                );
+            } catch (e) {}
+        }
+
+        // Logo uploader
+        function loadLogo() {
+            try {
+                const saved = localStorage.getItem(LOGO_KEY);
+                if (saved) {
+                    const img = document.getElementById('brand-logo-img');
+                    const fb = document.getElementById('brand-logo-fallback');
+                    if (img && fb) {
+                        img.src = saved;
+                        img.classList.remove('hidden');
+                        fb.classList.add('hidden');
+                    }
+                }
+            } catch (e) {}
+        }
+
+        window.handleLogoUpload = function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const img = document.getElementById('brand-logo-img');
+                const fb = document.getElementById('brand-logo-fallback');
+                if (img && fb) {
+                    img.src = dataUrl;
+                    img.classList.remove('hidden');
+                    fb.classList.add('hidden');
+                }
+                try {
+                    localStorage.setItem(LOGO_KEY, dataUrl);
+                    showToast('Logo kelinci tersimpan!');
+                } catch (err) {
+                    showToast('Logo tampil (ukuran terlalu besar).');
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.copyText = function(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg || 'Disalin!');
+            } catch (e) {
+                showToast('Gagal menyalin.');
+            }
+            document.body.removeChild(ta);
+        };
+
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+            const panel = document.getElementById('tab-' + tabName);
+            if (panel) panel.classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.className = 'nav-tab is-active btn-bounce flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-bold bg-san-pink-light text-san-dark';
+                } else {
+                    btn.className = 'nav-tab btn-bounce flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-bold text-san-dark/60';
+                }
+            });
+
+            renderAllViews();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Order calculator
+        window.updateOrderEstimate = function() {
+            const qty = Math.max(1, parseRupiahInput(document.getElementById('order-qty')?.value) || 1);
+            const unit = parseRupiahInput(document.getElementById('order-price')?.value);
+            const total = qty * unit;
+            const dp = Math.round(total * 0.5);
+
+            document.getElementById('order-total-display').textContent = formatRp(total);
+            document.getElementById('order-breakdown-display').textContent = `${qty} × ${formatRp(unit)} = ${formatRp(total)}`;
+            document.getElementById('order-dp-display').textContent = formatRp(dp);
+            document.getElementById('order-full-display').textContent = formatRp(total);
+        };
+
+        window.setPaymentChoice = function(choice) {
+            selectedPaymentChoice = choice;
+            const dpBtn = document.getElementById('pay-choice-dp');
+            const fullBtn = document.getElementById('pay-choice-full');
+            if (choice === 'DP 50%') {
+                dpBtn.className = 'btn-bounce rounded-2xl p-2.5 border-2 border-san-dark bg-san-pink-light/85 text-center';
+                fullBtn.className = 'btn-bounce rounded-2xl p-2.5 border-2 border-san-pink bg-white text-center';
+            } else {
+                fullBtn.className = 'btn-bounce rounded-2xl p-2.5 border-2 border-san-dark bg-san-pink-light/85 text-center';
+                dpBtn.className = 'btn-bounce rounded-2xl p-2.5 border-2 border-san-pink bg-white text-center';
+            }
+        };
+
+        window.submitOrder = function(event) {
+            event.preventDefault();
+            const customerName = document.getElementById('order-name').value.trim();
+            const whatsapp = document.getElementById('order-wa').value.trim();
+            const itemName = document.getElementById('order-item').value.trim();
+            const variant = document.getElementById('order-note').value.trim();
+            const qty = Math.max(1, parseRupiahInput(document.getElementById('order-qty').value) || 1);
+            const unitPrice = parseRupiahInput(document.getElementById('order-price').value);
+
+            if (unitPrice <= 0) {
+                showToast('Masukkan Harga Barang (Rp) dulu ya!');
+                return;
+            }
+
+            const totalPrice = qty * unitPrice;
+            const paymentAmount = selectedPaymentChoice === 'Full Payment' ? totalPrice : Math.round(totalPrice * 0.5);
+            const activeBatch = getActiveBatch();
+
+            const newOrder = {
+                id: generateOrderId(),
+                batchId: activeBatch.id,
+                batchName: activeBatch.name,
+                customerName,
+                whatsapp,
+                itemName,
+                variant,
+                qty,
+                unitPrice,
+                totalPrice,
+                paymentChoice: selectedPaymentChoice,
+                paymentAmount,
+                paymentStatus: 'Belum Bayar',
+                step: activeBatch.step || 1,
+                createdAt: new Date().toISOString().slice(0, 10)
+            };
+
+            orders.unshift(newOrder);
+            lastSavedOrderId = newOrder.id;
+            saveOrdersLocal();
+            cloudSaveOrder(newOrder);
+
+            showToast(`Order ${newOrder.id} tersimpan di ${activeBatch.name}!`);
+            renderAllViews();
+        };
+
+        window.sendOrderToWA = function() {
+            const activeBatch = getActiveBatch();
+            const name = document.getElementById('order-name').value.trim() || '-';
+            const wa = document.getElementById('order-wa').value.trim() || '-';
+            const item = document.getElementById('order-item').value.trim() || '-';
+            const note = document.getElementById('order-note').value.trim() || 'No varian';
+            const qty = Math.max(1, parseRupiahInput(document.getElementById('order-qty').value) || 1);
+            const unit = parseRupiahInput(document.getElementById('order-price').value);
+            const total = qty * unit;
+            const dp = Math.round(total * 0.5);
+            const nominal = selectedPaymentChoice === 'Full Payment' ? total : dp;
+            const orderId = lastSavedOrderId || generateOrderId();
+
+            const text =
+                `Halo San-San GO, saya mau konfirmasi order:\n` +
+                `• ID Order: ${orderId}\n` +
+                `• Batch: ${activeBatch.name}\n` +
+                `• Nama: ${name}\n` +
+                `• No. WA: ${wa}\n` +
+                `• Barang: ${item}\n` +
+                `• Varian/Catatan: ${note}\n` +
+                `• Qty: ${qty}\n` +
+                `• Harga Satuan: ${formatRp(unit)}\n` +
+                `• Total: ${formatRp(total)}\n` +
+                `• Pembayaran: ${selectedPaymentChoice} (${formatRp(nominal)})\n` +
+                `• Transfer: DANA / GoPay ${PAY_NUMBER} (a.n. ${PAY_NAME})\n\n` +
+                `Mohon lampirkan screenshot bukti transfer ya!`;
+
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+        };
+
+        // Admin Auth (strictly PIN "1327")
+        function updateAdminUI() {
+            const btn = document.getElementById('admin-toggle-btn');
+            const label = document.getElementById('admin-toggle-label');
+            const icon = document.getElementById('admin-lock-icon');
+            const badge = document.getElementById('payment-role-badge');
+
+            if (isAdmin) {
+                btn.className = 'btn-bounce flex items-center gap-1 bg-san-dark hover:bg-[#4b4f59] border border-san-dark rounded-full px-2.5 py-1.5 text-[11px] font-bold text-white whitespace-nowrap flex-shrink-0 shadow-sm';
+                label.textContent = 'Admin Aktif • Keluar';
+                icon.className = 'w-3.5 h-3.5 text-emerald-400';
+                if (badge) {
+                    badge.textContent = 'Mode Admin';
+                    badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-san-dark text-white';
+                }
+            } else {
+                btn.className = 'btn-bounce flex items-center gap-1 bg-white hover:bg-san-pink-light border border-san-pink rounded-full px-2.5 py-1.5 text-[11px] font-bold text-san-dark whitespace-nowrap flex-shrink-0 shadow-sm';
+                label.textContent = 'Admin';
+                icon.className = 'w-3.5 h-3.5 text-rose-400';
+                if (badge) {
+                    badge.textContent = 'Read-Only';
+                    badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-san-bg border border-san-pink text-san-dark/70';
+                }
+            }
+            renderAllViews();
+        }
+
+        window.openAdminModal = function() {
+            if (isAdmin) {
+                isAdmin = false;
+                updateAdminUI();
+                showToast('Keluar dari Mode Admin.');
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-error').classList.add('hidden');
+                document.getElementById('admin-pin-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('admin-pin-input').focus(), 80);
+            }
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('admin-pin-modal').classList.add('hidden');
+        };
+
+        window.submitAdminPin = function(event) {
+            event.preventDefault();
+            if (document.getElementById('admin-pin-input').value.trim() === ADMIN_PIN) {
+                isAdmin = true;
+                window.closeAdminModal();
+                updateAdminUI();
+                showToast('Mode Admin Aktif!');
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        };
+
+        // Batch Actions
+        window.createNewBatch = function(event) {
+            event.preventDefault();
+            if (!isAdmin) return;
+            const input = document.getElementById('new-batch-input');
+            const name = (input?.value || '').trim();
+            if (!name) {
+                showToast('Isi nama batch baru dulu ya!');
+                return;
+            }
+            const makeActive = Boolean(document.getElementById('new-batch-active-checkbox')?.checked);
+            if (makeActive) {
+                batches.forEach(b => { b.isActive = false; cloudSaveBatch(b); });
+            }
+            const newBatch = {
+                id: generateBatchId(),
+                name,
+                step: 1,
+                isActive: makeActive,
+                createdAt: new Date().toISOString().slice(0, 10)
+            };
+            batches.unshift(newBatch);
+            saveBatchesLocal();
+            cloudSaveBatch(newBatch);
+            input.value = '';
+            trackingBatchFilter = 'ALL';
+            rekapanBatchFilter = 'ALL';
+            renderAllViews();
+            showToast(`Batch "${name}" dibuat!`);
+        };
+
+        window.setActiveBatch = function(batchId) {
+            if (!isAdmin) return;
+            batches.forEach(b => {
+                b.isActive = b.id === batchId;
+                cloudSaveBatch(b);
+            });
+            saveBatchesLocal();
+            renderAllViews();
+            showToast(`Batch Aktif: ${getBatchById(batchId).name}`);
+        };
+
+        window.deleteBatch = function(batchId) {
+            if (!isAdmin) return;
+            if (batches.length <= 1) {
+                showToast('Minimal harus ada 1 batch.');
+                return;
+            }
+            const target = batches.find(b => b.id === batchId);
+            if (!target) return;
+            batches = batches.filter(b => b.id !== batchId);
+            if (!batches.some(b => b.isActive)) {
+                batches[0].isActive = true;
+                cloudSaveBatch(batches[0]);
+            }
+            if (trackingBatchFilter === batchId) trackingBatchFilter = 'ALL';
+            if (rekapanBatchFilter === batchId) rekapanBatchFilter = 'ALL';
+            saveBatchesLocal();
+            cloudDeleteBatch(batchId);
+            renderAllViews();
+            showToast(`Batch "${target.name}" dihapus.`);
+        };
+
+        window.updateBatchStep = function(batchId, stepNum) {
+            if (!isAdmin) return;
+            const batch = batches.find(b => b.id === batchId);
+            if (!batch) return;
+            batch.step = stepNum;
+            cloudSaveBatch(batch);
+            let count = 0;
+            orders.forEach(o => {
+                if (o.batchId === batchId) {
+                    o.step = stepNum;
+                    cloudSaveOrder(o);
+                    count++;
+                }
+            });
+            saveBatchesLocal();
+            saveOrdersLocal();
+            renderAllViews();
+            showToast(`${batch.name} (${count} order) → ${stepName(stepNum)}`);
+        };
+
+        window.setTrackingBatchFilter = function(batchId) {
+            trackingBatchFilter = batchId;
+            renderTracking();
+        };
+
+        window.setRekapanBatchFilter = function(batchId) {
+            rekapanBatchFilter = batchId;
+            renderRekapan();
+        };
+
+        function renderAdminBatchPanel() {
+            const panel = document.getElementById('admin-batch-panel');
+            if (!panel) return;
+            if (!isAdmin) {
+                panel.className = 'hidden';
+                panel.innerHTML = '';
+                return;
+            }
+
+            const opts = batches.map(b => `<option value="${b.id}" ${b.isActive ? 'selected' : ''}>${b.name}${b.isActive ? ' (Aktif)' : ''}</option>`).join('');
+            const batchChips = batches.map(b => `
+                <div class="flex items-center justify-between gap-2 bg-white border border-san-pink rounded-2xl px-3 py-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-san-dark truncate">${b.name}</div>
+                        <div class="text-[10px] font-semibold text-san-dark/60">${b.isActive ? 'Batch Aktif (Order)' : 'Tahap ' + (b.step || 1)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        ${!b.isActive ? `<button type="button" onclick="window.setActiveBatch('${b.id}')" class="btn-bounce text-[10px] font-bold px-2.5 py-1 rounded-xl bg-san-pink-light text-san-dark border border-san-pink">Aktifkan</button>` : ''}
+                        ${batches.length > 1 ? `<button type="button" onclick="window.deleteBatch('${b.id}')" class="btn-bounce text-[10px] font-bold px-2 py-1 rounded-xl text-rose-500 hover:bg-rose-50 border border-rose-200">Hapus</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            panel.className = 'san-card rounded-3xl p-4 space-y-3 bg-gradient-to-b from-san-pink-light/65 to-white border-2 border-san-dark/20';
+            panel.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <h2 class="font-extrabold text-sm text-san-dark">Kelola Batch (Admin)</h2>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-san-dark text-white">PIN 1327</span>
+                </div>
+                <form onsubmit="window.createNewBatch(event)" class="space-y-2">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-batch-input" placeholder="Batch 2 - Jan 2027" class="flex-1 min-w-0 bg-white border border-san-pink rounded-2xl px-3 py-2 text-xs font-semibold text-san-dark focus:outline-none focus:ring-2 focus:ring-san-pink">
+                        <button type="submit" class="btn-bounce bg-san-dark hover:bg-[#4b4f59] text-white text-xs font-bold px-3.5 py-2 rounded-2xl whitespace-nowrap flex-shrink-0">+ Buat Batch</button>
+                    </div>
+                    <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-san-dark/75 cursor-pointer select-none">
+                        <input type="checkbox" id="new-batch-active-checkbox" checked class="rounded border-san-pink text-san-dark">
+                        <span>Jadikan Batch Aktif untuk tab Order</span>
+                    </label>
+                </form>
+                <div class="space-y-1 pt-2 border-t border-dashed border-san-pink">
+                    <label for="active-batch-select" class="block text-[11px] font-bold text-san-dark/75">Pilih Batch PO Aktif</label>
+                    <select id="active-batch-select" onchange="window.setActiveBatch(this.value)" class="w-full bg-white border border-san-pink rounded-2xl px-3 py-2 text-xs font-bold text-san-dark focus:outline-none">${opts}</select>
+                </div>
+                <div class="space-y-1.5 pt-1">
+                    <div class="text-[10px] font-bold text-san-dark/65 uppercase">Daftar Batch</div>
+                    ${batchChips}
+                </div>
+            `;
+        }
+
+        function renderTracking() {
+            renderAdminBatchPanel();
+
+            const pillsEl = document.getElementById('tracking-batch-pills');
+            if (pillsEl) {
+                pillsEl.innerHTML =
+                    `<button type="button" onclick="window.setTrackingBatchFilter('ALL')" class="btn-bounce px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap border ${trackingBatchFilter === 'ALL' ? 'bg-san-dark text-white border-san-dark' : 'bg-san-bg text-san-dark border-san-pink'}">Semua Batch</button>` +
+                    batches.map(b => `<button type="button" onclick="window.setTrackingBatchFilter('${b.id}')" class="btn-bounce px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap border ${trackingBatchFilter === b.id ? 'bg-san-dark text-white border-san-dark' : 'bg-san-bg text-san-dark border-san-pink'}">${b.name}</button>`).join('');
+            }
+
+            const cardsEl = document.getElementById('batch-cards-list');
+            if (cardsEl) {
+                const visible = trackingBatchFilter === 'ALL' ? batches : batches.filter(b => b.id === trackingBatchFilter);
+                cardsEl.innerHTML = visible.map(b => {
+                    const count = orders.filter(o => o.batchId === b.id).length;
+                    const step = Math.max(1, Math.min(6, Number(b.step) || 1));
+                    const stepsHtml = TRACK_STEPS.map((label, idx) => {
+                        const n = idx + 1;
+                        const done = n <= step;
+                        return `
+                            <div class="flex items-start gap-2.5">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold border-2 ${done ? 'bg-san-pink border-san-dark text-san-dark' : 'bg-white border-san-pink text-san-dark/50'}">${done ? '✓' : n}</div>
+                                    ${n < 6 ? `<div class="w-0.5 h-4 ${n < step ? 'bg-san-dark' : 'bg-san-pink-light'}"></div>` : ''}
+                                </div>
+                                <div class="text-[11px] font-bold pt-0.5 ${done ? 'text-san-dark' : 'text-san-dark/50'}">${n}. ${label}</div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const badge = b.isActive
+                        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-san-pink-light border border-san-pink text-san-dark"><span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span> Aktif</span>`
+                        : (isAdmin
+                            ? `<button type="button" onclick="window.setActiveBatch('${b.id}')" class="btn-bounce text-[10px] font-bold px-2.5 py-1 rounded-full bg-san-dark text-white whitespace-nowrap">Jadikan Aktif</button>`
+                            : `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-san-bg border border-san-pink text-san-dark/60">Selesai</span>`);
+
+                    const adminBar = isAdmin
+                        ? `<div class="pt-2.5 border-t border-dashed border-san-pink space-y-1.5">
+                                <div class="text-[10px] font-bold text-san-dark/70">Update Tahap Batch (otomatis update ${count} order):</div>
+                                <div class="grid grid-cols-6 gap-1">
+                                    ${[1,2,3,4,5,6].map(n => `<button type="button" onclick="window.updateBatchStep('${b.id}', ${n})" class="btn-bounce py-1.5 rounded-xl text-[11px] font-extrabold border ${step === n ? 'bg-san-dark text-white border-san-dark' : 'bg-san-bg text-san-dark border-san-pink'}">${n}</button>`).join('')}
+                                </div>
+                           </div>`
+                        : '';
+
+                    return `
+                        <div class="relative pt-3">
+                            <svg class="animate-ear-wiggle pointer-events-none absolute top-0 right-6 w-12 h-5 text-san-dark" viewBox="0 0 90 36" fill="none">
+                                <ellipse cx="28" cy="18" rx="7" ry="15" transform="rotate(-14 28 18)" fill="#FADAE5" stroke="#F6C8D8" stroke-width="2"/>
+                                <ellipse cx="62" cy="18" rx="7" ry="15" transform="rotate(14 62 18)" fill="#FADAE5" stroke="#F6C8D8" stroke-width="2"/>
+                            </svg>
+                            <div class="san-card rounded-3xl p-4 space-y-3">
+                                <div class="flex items-start justify-between gap-2 pb-2 border-b border-dashed border-san-pink">
+                                    <div>
+                                        <h3 class="font-extrabold text-sm text-san-dark">${b.name}</h3>
+                                        <p class="text-[11px] font-semibold text-san-dark/65">${count} order terdaftar</p>
+                                    </div>
+                                    ${badge}
+                                </div>
+                                <div class="space-y-0.5">${stepsHtml}</div>
+                                ${adminBar}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            window.renderTrackingOrders();
+        }
+
+        window.handleTrackSearch = function(e) {
+            e.preventDefault();
+            window.renderTrackingOrders();
+        };
+
+        window.renderTrackingOrders = function() {
+            const q = (document.getElementById('track-search-input')?.value || '').trim().toLowerCase();
+            const listEl = document.getElementById('tracking-orders-list');
+            if (!listEl) return;
+
+            const filtered = orders.filter(o => {
+                const matchBatch = trackingBatchFilter === 'ALL' || o.batchId === trackingBatchFilter;
+                const matchQ = !q || o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q) || o.itemName.toLowerCase().includes(q);
+                return matchBatch && matchQ;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<div class="san-card rounded-3xl p-4 text-center text-xs font-bold text-san-dark/60">Order tidak ditemukan.</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(o => {
+                const batch = getBatchById(o.batchId);
+                return `
+                    <div class="san-card rounded-2xl p-3.5 flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-rose-400">${o.id}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-san-pink-light text-san-dark">${batch.name}</span>
+                            </div>
+                            <div class="font-bold text-sm text-san-dark mt-0.5">${o.customerName}</div>
+                            <div class="text-xs text-san-dark/75">${o.itemName} (x${o.qty}) — ${formatRp(o.totalPrice)}</div>
+                            <div class="text-[11px] font-semibold text-san-dark/65 mt-0.5">Tahap: <strong>${stepName(o.step || batch.step)}</strong></div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${statusBadgeClass(o.paymentStatus)}">${o.paymentStatus}</span>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        // Multi-item quick calculator
+        function renderCalcRows() {
+            const container = document.getElementById('calc-rows-container');
+            if (!container) return;
+            container.innerHTML = calcRows.map((row, idx) => `
+                <div class="grid grid-cols-12 gap-1.5 items-center bg-san-bg border border-san-pink rounded-2xl p-2">
+                    <input type="text" placeholder="Nama item" value="${row.name}" oninput="window.updateCalcRow(${idx}, 'name', this.value)" class="col-span-12 sm:col-span-5 bg-white border border-san-pink rounded-xl px-2 py-1.5 text-xs font-medium focus:outline-none">
+                    <input type="number" min="1" inputmode="numeric" value="${row.qty}" oninput="window.updateCalcRow(${idx}, 'qty', this.value)" class="col-span-3 sm:col-span-2 bg-white border border-san-pink rounded-xl px-2 py-1.5 text-xs font-bold focus:outline-none">
+                    <input type="text" inputmode="numeric" placeholder="Harga Rp" value="${row.price}" oninput="window.updateCalcRow(${idx}, 'price', this.value)" class="col-span-5 sm:col-span-3 bg-white border border-san-pink rounded-xl px-2 py-1.5 text-xs font-bold focus:outline-none">
+                    <div id="calc-sub-${idx}" class="col-span-3 sm:col-span-1 text-right text-[10px] font-bold text-san-dark truncate">Rp 0</div>
+                    <button type="button" onclick="window.removeCalcRow(${idx})" class="col-span-1 text-center text-rose-500 font-bold text-xs btn-bounce">×</button>
+                </div>
+            `).join('');
+            recalcQuickTotal();
+        }
+
+        window.addCalcRow = function() {
+            calcRows.push({ name: '', qty: 1, price: '' });
+            renderCalcRows();
+        };
+
+        window.removeCalcRow = function(idx) {
+            if (calcRows.length <= 1) calcRows[0] = { name: '', qty: 1, price: '' };
+            else calcRows.splice(idx, 1);
+            renderCalcRows();
+        };
+
+        window.updateCalcRow = function(idx, field, val) {
+            if (!calcRows[idx]) return;
+            calcRows[idx][field] = val;
+            recalcQuickTotal();
+        };
+
+        function recalcQuickTotal() {
+            let grand = 0;
+            calcRows.forEach((row, idx) => {
+                const sub = Math.max(1, parseRupiahInput(row.qty) || 1) * parseRupiahInput(row.price);
+                grand += sub;
+                const el = document.getElementById('calc-sub-' + idx);
+                if (el) el.textContent = formatRp(sub);
+            });
+            document.getElementById('calc-grand-total').textContent = formatRp(grand);
+            document.getElementById('calc-grand-dp').textContent = formatRp(Math.round(grand * 0.5));
+        }
+
+        window.setOrderPaymentStatus = function(orderId, status) {
+            if (!isAdmin) return;
+            const target = orders.find(o => o.id === orderId);
+            if (!target) return;
+            target.paymentStatus = status;
+            saveOrdersLocal();
+            cloudSaveOrder(target);
+            renderAllViews();
+            showToast(`${orderId} → ${status}`);
+        };
+
+        function renderPaymentList() {
+            const container = document.getElementById('payment-orders-list');
+            if (!container) return;
+            container.innerHTML = orders.map(o => {
+                const batch = getBatchById(o.batchId);
+                const controls = isAdmin
+                    ? `<div class="grid grid-cols-3 gap-1.5 pt-2">
+                        <button type="button" onclick="window.setOrderPaymentStatus('${o.id}', 'Belum Bayar')" class="btn-bounce text-[10px] font-bold py-1.5 rounded-xl border ${o.paymentStatus === 'Belum Bayar' ? 'bg-amber-200 border-amber-400 text-amber-900' : 'bg-amber-50 border-amber-200 text-amber-700'}">Belum Bayar</button>
+                        <button type="button" onclick="window.setOrderPaymentStatus('${o.id}', 'DP')" class="btn-bounce text-[10px] font-bold py-1.5 rounded-xl border ${o.paymentStatus === 'DP' ? 'bg-san-pink border-san-dark text-san-dark' : 'bg-san-pink-light border-san-pink text-san-dark'}">DP</button>
+                        <button type="button" onclick="window.setOrderPaymentStatus('${o.id}', 'Lunas')" class="btn-bounce text-[10px] font-bold py-1.5 rounded-xl border ${o.paymentStatus === 'Lunas' ? 'bg-san-dark border-san-dark text-white' : 'bg-white border-san-pink text-san-dark'}">Lunas</button>
+                       </div>`
+                    : '';
+                return `
+                    <div class="bg-san-bg border border-san-pink rounded-2xl p-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-extrabold text-rose-400">${o.id}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-san-pink text-san-dark">${batch.name}</span>
+                                </div>
+                                <div class="font-bold text-xs text-san-dark mt-0.5">${o.customerName} — ${formatRp(o.totalPrice)}</div>
+                                <div class="text-[11px] text-san-dark/70">${o.itemName} (x${o.qty})</div>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${statusBadgeClass(o.paymentStatus)}">${o.paymentStatus}</span>
+                        </div>
+                        ${controls}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Rekapan & Delete
+        window.requestDeleteOrder = function(id) {
+            if (!isAdmin) return;
+            pendingDeleteId = id;
+            document.getElementById('delete-order-id-label').textContent = id;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        };
+
+        window.closeDeleteModal = function() {
+            pendingDeleteId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        };
+
+        window.confirmDeleteOrder = function() {
+            if (!pendingDeleteId) return;
+            const id = pendingDeleteId;
+            orders = orders.filter(o => o.id !== id);
+            saveOrdersLocal();
+            cloudDeleteOrder(id);
+            window.closeDeleteModal();
+            renderAllViews();
+            showToast(`Order ${id} dihapus.`);
+        };
+
+        // Admin-only neatly formatted Rekapan export
+        window.copyRekapanText = function() {
+            if (!isAdmin) {
+                showToast('Khusus Mode Admin.');
+                return;
+            }
+            const list = rekapanBatchFilter === 'ALL' ? orders : orders.filter(o => o.batchId === rekapanBatchFilter);
+            if (!list.length) {
+                showToast('Belum ada order pada filter ini.');
+                return;
+            }
+
+            const batchLabel = rekapanBatchFilter === 'ALL' ? 'Semua Batch' : getBatchById(rekapanBatchFilter).name;
+            const today = new Date().toISOString().slice(0, 10);
+            const omzet = list.reduce((sum, o) => sum + (Number(o.totalPrice) || 0), 0);
+            const lunasCount = list.filter(o => o.paymentStatus === 'Lunas').length;
+            const dpCount = list.filter(o => o.paymentStatus === 'DP').length;
+            const belumCount = list.filter(o => o.paymentStatus === 'Belum Bayar').length;
+
+            const lines = list.map((o, i) => {
+                const batch = getBatchById(o.batchId);
+                const choice = o.paymentChoice || 'DP 50%';
+                const nominal = Number(o.paymentAmount) || (choice === 'Full Payment' ? o.totalPrice : Math.round(o.totalPrice * 0.5));
+                const stage = stepName(o.step || batch.step);
+                return (
+                    `${i + 1}. [${o.id}] ${o.customerName}\n` +
+                    `   • Batch: ${batch.name}\n` +
+                    `   • Item: ${o.itemName} (x${o.qty})${o.variant ? ' — ' + o.variant : ''}\n` +
+                    `   • Total: ${formatRp(o.totalPrice)} | ${choice} (${formatRp(nominal)})\n` +
+                    `   • Bayar: ${o.paymentStatus} | Tahap: ${stage}`
+                );
+            });
+
+            const summary =
+                `==============================\n` +
+                `REKAPAN SAN-SAN GO (BUNNY PO)\n` +
+                `Batch   : ${batchLabel}\n` +
+                `Tanggal : ${today}\n` +
+                `==============================\n` +
+                `Total Order : ${list.length}\n` +
+                `Total Omzet : ${formatRp(omzet)}\n` +
+                `Status Bayar: Lunas ${lunasCount} | DP ${dpCount} | Belum ${belumCount}\n` +
+                `------------------------------\n\n` +
+                lines.join('\n\n') +
+                `\n\n------------------------------\n` +
+                `Transfer: DANA / GoPay ${PAY_NUMBER} (a.n. ${PAY_NAME})`;
+
+            window.copyText(summary, 'Rekapan rapi disalin!');
+        };
+
+        // Admin-only TSV export ready to paste directly into Google Sheets starting at A1
+        window.copyRekapanSheetTSV = function() {
+            if (!isAdmin) {
+                showToast('Khusus Mode Admin.');
+                return;
+            }
+            const list = rekapanBatchFilter === 'ALL' ? orders : orders.filter(o => o.batchId === rekapanBatchFilter);
+            if (!list.length) {
+                showToast('Belum ada order pada filter ini.');
+                return;
+            }
+
+            const headers = [
+                'Order ID',
+                'Batch',
+                'Nama Pemesan',
+                'Barang',
+                'Qty',
+                'Harga Satuan',
+                'Total',
+                'Tipe Bayar',
+                'Status Bayar',
+                'Tahap Tracking'
+            ];
+
+            const rows = list.map(o => {
+                const batch = getBatchById(o.batchId);
+                return [
+                    o.id || '',
+                    batch.name || o.batchName || '',
+                    o.customerName || '',
+                    o.itemName || '',
+                    Number(o.qty) || 1,
+                    Number(o.unitPrice) || 0,
+                    Number(o.totalPrice) || 0,
+                    o.paymentChoice || 'DP 50%',
+                    o.paymentStatus || 'Belum Bayar',
+                    stepName(o.step || batch.step)
+                ];
+            });
+
+            const sanitize = v => String(v).replace(/\t|\r?\n/g, ' ').trim();
+            const tsv = [headers, ...rows]
+                .map(cols => cols.map(sanitize).join('\t'))
+                .join('\n');
+
+            window.copyText(tsv, 'TSV disalin! Paste di sel A1 Google Sheets.');
+        };
+
+        function renderRekapan() {
+            const adminActionsEl = document.getElementById('rekapan-admin-actions');
+            if (adminActionsEl) {
+                adminActionsEl.innerHTML = isAdmin
+                    ? `<button type="button" onclick="window.copyRekapanText()" class="btn-bounce bg-san-pink-light hover:bg-san-pink text-san-dark text-xs font-bold px-2.5 py-1.5 rounded-xl border border-san-pink whitespace-nowrap">Salin Rekapan</button>
+                       <button type="button" onclick="window.copyRekapanSheetTSV()" class="btn-bounce bg-san-dark hover:bg-[#4b4f59] text-white text-xs font-bold px-2.5 py-1.5 rounded-xl whitespace-nowrap">Salin Sheet</button>`
+                    : '';
+            }
+
+            const selectEl = document.getElementById('rekapan-batch-select');
+            if (selectEl) {
+                selectEl.innerHTML =
+                    `<option value="ALL" ${rekapanBatchFilter === 'ALL' ? 'selected' : ''}>Semua Batch</option>` +
+                    batches.map(b => `<option value="${b.id}" ${rekapanBatchFilter === b.id ? 'selected' : ''}>${b.name}</option>`).join('');
+            }
+
+            const list = rekapanBatchFilter === 'ALL' ? orders : orders.filter(o => o.batchId === rekapanBatchFilter);
+            const totalOrders = list.length;
+            const totalOmzet = list.reduce((s, o) => s + (Number(o.totalPrice) || 0), 0);
+            const totalLunas = list.filter(o => o.paymentStatus === 'Lunas').length;
+
+            document.getElementById('stat-total-orders').textContent = totalOrders;
+            document.getElementById('stat-total-omzet').textContent = formatRp(totalOmzet);
+            document.getElementById('stat-total-lunas').textContent = totalLunas;
+            document.getElementById('stat-total-pending').textContent = totalOrders - totalLunas;
+
+            const listEl = document.getElementById('rekapan-list');
+            if (!listEl) return;
+            if (!list.length) {
+                listEl.innerHTML = '<div class="san-card rounded-3xl p-6 text-center text-xs font-bold text-san-dark/60">Belum ada order pada batch ini.</div>';
+                return;
+            }
+
+            listEl.innerHTML = list.map(o => {
+                const batch = getBatchById(o.batchId);
+                return `
+                    <div class="san-card rounded-3xl p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-extrabold text-rose-400">${o.id}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-san-pink-light text-san-dark">${batch.name}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadgeClass(o.paymentStatus)}">${o.paymentStatus}</span>
+                                </div>
+                                <div class="font-bold text-sm text-san-dark mt-0.5">${o.customerName}</div>
+                                <div class="text-xs text-san-dark/80">${o.itemName} (x${o.qty}) — <strong>${formatRp(o.totalPrice)}</strong></div>
+                                <div class="text-[11px] text-san-dark/65 mt-0.5">Tahap: ${stepName(o.step || batch.step)}</div>
+                            </div>
+                            ${isAdmin ? `<button type="button" onclick="window.requestDeleteOrder('${o.id}')" class="btn-bounce text-rose-500 hover:bg-rose-50 border border-rose-200 text-xs font-bold px-2.5 py-1.5 rounded-xl">Hapus</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAllViews() {
+            const badge = document.getElementById('active-batch-name-badge');
+            if (badge) badge.textContent = getActiveBatch().name;
+            renderTracking();
+            renderPaymentList();
+            renderRekapan();
+        }
+
+        // Init
+        loadLogo();
+        loadStorage();
+        window.updateOrderEstimate();
+        renderCalcRows();
+        updateAdminUI();
+        initFirebase();
+    </script>
+</body>
+</html>
